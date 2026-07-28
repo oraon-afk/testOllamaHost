@@ -1,0 +1,54 @@
+# Python Virtual Environments (Ignore moana environment)
+Backend/moana/
+moana/
+venv/
+.venv/
+env/
+.env/
+
+# Python Cache & Build Output
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Angular / Node dependencies (Ignore node_modules)
+Frontend/node_modules/
+node_modules/
+Frontend/.angular/
+.angular/
+
+# Angular Build Outputs
+Frontend/dist/
+dist/
+
+# IDE / Editor Settings
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS Files
+.DS_Store
+Thumbs.db
