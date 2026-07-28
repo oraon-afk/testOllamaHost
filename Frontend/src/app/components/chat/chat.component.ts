@@ -88,7 +88,14 @@ export class ChatComponent implements OnInit, AfterViewChecked {
         this.messages.push(botMessage);
         this.isTyping = false;
       },
-      error: () => {
+      error: (err) => {
+        const botMessage: Message = {
+          id: crypto.randomUUID(),
+          text: 'CONNECTION FAILURE: Oracle server node is offline or grid host is unreachable. Please verify terminal credentials and parameters.',
+          sender: 'bot',
+          timestamp: new Date()
+        };
+        this.messages.push(botMessage);
         this.isTyping = false;
       }
     });
