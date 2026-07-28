@@ -13,7 +13,10 @@ app = FastAPI(
 # Enable CORS (Cross-Origin Resource Sharing) for the Angular Frontend application
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:4200"],
+    allow_origins=[
+        "http://localhost:4200",
+        "https://chatter-wheat-two.vercel.app"
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
