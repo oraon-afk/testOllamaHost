@@ -19,11 +19,11 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Initialize LangChain ChatOllama connection to the local Ollama instance on port 11434
+# Initialize LangChain ChatOllama connection to the hosted Ollama instance via ngrok tunnel
 try:
     llm = ChatOllama(
         model="llama3.2:latest",
-        base_url="http://localhost:11434",
+        base_url="https://catatonic-dividable-random.ngrok-free.dev",
         temperature=0.7
     )
 except Exception as e:
@@ -76,12 +76,12 @@ async def chat_endpoint(request: ChatRequest):
 @app.get("/api/health")
 async def health_check():
     """
-    Utility endpoint to verify connection with the local Ollama node.
+    Utility endpoint to verify connection with the hosted Ollama node.
     """
     status = "healthy" if llm is not None else "degraded"
     return {
         "status": status,
         "model": "llama3.2:latest",
         "provider": "ollama",
-        "port": 11434
+        "url": "https://catatonic-dividable-random.ngrok-free.dev"
     }
