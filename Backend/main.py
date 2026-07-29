@@ -1,8 +1,11 @@
+import os
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from langchain_ollama import ChatOllama
 from langchain_core.messages import SystemMessage, HumanMessage
+
+MODEL_NAME = os.getenv("OLLAMA_MODEL", "llama3.2:latest")
 
 app = FastAPI(
     title="Ask Anything API Node",
@@ -25,7 +28,7 @@ app.add_middleware(
 # Initialize LangChain ChatOllama connection to the hosted Ollama instance via ngrok tunnel
 try:
     llm = ChatOllama(
-        model="llama3.2:latest",
+        model=MODEL_NAME,
         base_url="https://catatonic-dividable-random.ngrok-free.dev",
         temperature=0.7
     )
@@ -84,7 +87,7 @@ async def health_check():
     status = "healthy" if llm is not None else "degraded"
     return {
         "status": status,
-        "model": "llama3.2:latest",
+        "model": MODEL_NAME,
         "provider": "ollama",
         "url": "https://catatonic-dividable-random.ngrok-free.dev"
     }
