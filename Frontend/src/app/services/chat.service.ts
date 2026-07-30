@@ -7,7 +7,7 @@ import { Observable, map } from 'rxjs';
 })
 export class ChatService {
   private http = inject(HttpClient);
-  private apiUrl = 'https://testollamahost.onrender.com/api/chat';
+  private apiUrl = 'http://localhost:8000/api/chat';
 
   /**
    * Queries the LangChain Python FastAPI backend with the user message

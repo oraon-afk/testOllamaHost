@@ -101,6 +101,58 @@ export class ChatComponent implements OnInit, AfterViewChecked {
     });
   }
 
+  formatMessage(text: string): string {
+    if (!text) return '';
+    
+    // Escape HTML to prevent XSS
+    let escaped = text
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    // Handle code blocks: ```lang\ncode\n``` or ```code```
+    escaped = escaped.replace(/```(\w*)\r?\n([\s\S]*?)```/g, (match, lang, code) => {
+      const languageClass = lang ? ` class="language-${lang}"` : '';
+      return `<pre class="code-block"><code${languageClass}>${code.trim()}</code></pre>`;
+    });
+
+    // Handle inline code: `code`
+    escaped = escaped.replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+
+    // Handle bold: **text**
+    escaped = escaped.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+
+    // Handle italic: *text*
+    escaped = escaped.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+
+    // Handle bullet points and numbered lists line-by-line
+    const lines = escaped.split('\n');
+    const processedLines = lines.map(line => {
+      // Unordered list item
+      const ulMatch = line.match(/^(\s*)(?:-\s|\*\s)(.*)/);
+      if (ulMatch) {
+        const indent = ulMatch[1];
+        const content = ulMatch[2];
+        const indentStyle = indent ? ` style="margin-left: ${indent.length * 12}px;"` : '';
+        return `<div class="list-item"${indentStyle}><span class="list-bullet">•</span> ${content}</div>`;
+      }
+
+      // Ordered list item
+      const olMatch = line.match(/^(\s*)(\d+)\.\s(.*)/);
+      if (olMatch) {
+        const indent = olMatch[1];
+        const num = olMatch[2];
+        const content = olMatch[3];
+        const indentStyle = indent ? ` style="margin-left: ${indent.length * 12}px;"` : '';
+        return `<div class="list-item"${indentStyle}><span class="list-number">${num}.</span> ${content}</div>`;
+      }
+
+      return line;
+    });
+
+    return processedLines.join('\n');
+  }
+
   private scrollToBottom(): void {
     try {
       if (this.scrollContainer) {
